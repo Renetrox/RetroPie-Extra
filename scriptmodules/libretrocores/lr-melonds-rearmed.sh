@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+
+# This file is part of RetroPie-Extra, a supplement to RetroPie.
+# https://github.com/Renetrox/RetroPie-Extra
+# See the LICENSE file distributed with this source.
+
+rp_module_id="lr-melonds-rearmed"
+rp_module_desc="NDS emu - Experimental melonDS-ReARMed with internal 2D/3D frameskip and ARM64 NEON"
+rp_module_help="ROM Extensions: .nds .zip .7z\n\nCopy your Nintendo DS roms to $romdir/nds\n\nCopy firmware.bin, bios7.bin and bios9.bin to $biosdir\n\nExperimental software renderer build for 64-bit x86 and ARM. Enable Frameskip and Experimental 3D Frameskip in core options to test."
+rp_module_licence="GPL3 https://raw.githubusercontent.com/Renetrox/melonDS-ReARMed/test/frameskip-3d/LICENSE"
+rp_module_repo="git https://github.com/Renetrox/melonDS-ReARMed.git test/frameskip-3d"
+rp_module_section="exp"
+rp_module_flags=""
+
+function depends_lr-melonds-rearmed() {
+    getDepends build-essential git pkg-config
+}
+
+function sources_lr-melonds-rearmed() {
+    gitPullOrClone
+}
+
+function build_lr-melonds-rearmed() {
+    local arch
+    # The Makefile expects arm64, not the Linux uname spelling aarch64.
+    case "$(gcc -dumpmachine)" in
+        aarch64*) arch="arm64" ;;
+        x86_64*) arch="x86_64" ;;
+        *)
+            md_ret_errors+=("melonDS-ReARMed requires a native 64-bit ARM or x86 toolchain")
+            return 1
+            ;;
+    esac
+
+    local params=(platform=unix ARCH="$arch" DISABLE_OPENGL=1)
+    local build_status=0
+
+    # Limit concurrent compilation on low-memory machines.
+    rpSwap on 1000
+    rm -f "$md_build/melonds_libretro.so"
+    make "${params[@]}" clean || build_status=$?
+    if (( build_status == 0 )); then
+        make -j2 "${params[@]}" || build_status=$?
+    fi
+    rpSwap off
+    (( build_status == 0 )) || return "$build_status"
+
+    md_ret_require="$md_build/melonds_libretro.so"
+}
+
+function install_lr-melonds-rearmed() {
+    md_ret_files=(
+        'melonds_libretro.so'
+        'LICENSE'
+        'EXPERIMENTS.es.md'
+    )
+}
+
+function configure_lr-melonds-rearmed() {
+    mkRomDir "nds"
+    ensureSystemretroconfig "nds"
+
+    # Register as an alternative, without replacing the stock melonDS core
+    # or changing the user's default emulator or shared core options.
+    addEmulator 0 "$md_id" "nds" "$md_inst/melonds_libretro.so"
+    addSystem "nds"
+}
