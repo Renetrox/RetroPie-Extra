@@ -37,7 +37,7 @@ function build_lr-melonds-rearmed() {
 
     # Limit concurrent compilation on low-memory machines.
     rpSwap on 1000
-    rm -f "$md_build/melonds_libretro.so"
+    rm -f "$md_build/melonds_rearmed_libretro.so"
     make "${params[@]}" clean || build_status=$?
     if (( build_status == 0 )); then
         make -j2 "${params[@]}" || build_status=$?
@@ -45,12 +45,12 @@ function build_lr-melonds-rearmed() {
     rpSwap off
     (( build_status == 0 )) || return "$build_status"
 
-    md_ret_require="$md_build/melonds_libretro.so"
+    md_ret_require="$md_build/melonds_rearmed_libretro.so"
 }
 
 function install_lr-melonds-rearmed() {
     md_ret_files=(
-        'melonds_libretro.so'
+        'melonds_rearmed_libretro.so'
         'LICENSE'
         'EXPERIMENTS.es.md'
     )
@@ -62,6 +62,13 @@ function configure_lr-melonds-rearmed() {
 
     # Register as an alternative, without replacing the stock melonDS core
     # or changing the user's default emulator or shared core options.
-    addEmulator 0 "$md_id" "nds" "$md_inst/melonds_libretro.so"
+    addEmulator 0 "$md_id" "nds" "$md_inst/melonds_rearmed_libretro.so"
     addSystem "nds"
+
+    # Remove only the superseded filename from this module after a successful
+    # installation. Never modify the stock lr-melonds installation or saves.
+    if [[ "${md_mode:-}" == "install" && "${md_inst%/}" == */lr-melonds-rearmed &&
+          -s "$md_inst/melonds_rearmed_libretro.so" ]]; then
+        rm -f -- "$md_inst/melonds_libretro.so"
+    fi
 }
