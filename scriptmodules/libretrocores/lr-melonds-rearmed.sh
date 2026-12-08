@@ -5,10 +5,10 @@
 # See the LICENSE file distributed with this source.
 
 rp_module_id="lr-melonds-rearmed"
-rp_module_desc="NDS emu - Experimental melonDS-ReARMed with independent 3D frameskip and NEON/SSE2 SIMD"
+rp_module_desc="NDS emu - Experimental melonDS-ReARMed with independent 3D frameskip, NEON/SSE2 SIMD and JIT stability test"
 rp_module_help="ROM Extensions: .nds .zip .7z\n\nCopy your Nintendo DS roms to $romdir/nds\n\nCopy firmware.bin, bios7.bin and bios9.bin to $biosdir\n\nExperimental software renderer build for 64-bit x86 and ARM. Enable Experimental SIMD Rasterizer in core options to test NEON/SSE2. General Frameskip and Independent 3D Frameskip (Experimental) are optional and disabled by default. Use the software renderer. No XINIT wrapper is required by the core."
-rp_module_licence="GPL3 https://raw.githubusercontent.com/Renetrox/melonDS-ReARMed/test/frameskip-3d-v2/LICENSE"
-rp_module_repo="git https://github.com/Renetrox/melonDS-ReARMed.git test/frameskip-3d-v2"
+rp_module_licence="GPL3 https://raw.githubusercontent.com/Renetrox/melonDS-ReARMed/test/jit-memory-stability/LICENSE"
+rp_module_repo="git https://github.com/Renetrox/melonDS-ReARMed.git test/jit-memory-stability"
 rp_module_section="exp"
 rp_module_flags=""
 
