@@ -5,10 +5,10 @@
 # See the LICENSE file distributed with this source.
 
 rp_module_id="lr-melonds-rearmed"
-rp_module_desc="NDS emu - Experimental melonDS-ReARMed with internal 2D/3D frameskip and NEON/SSE2 SIMD"
-rp_module_help="ROM Extensions: .nds .zip .7z\n\nCopy your Nintendo DS roms to $romdir/nds\n\nCopy firmware.bin, bios7.bin and bios9.bin to $biosdir\n\nExperimental software renderer build for 64-bit x86 and ARM. Enable Experimental SIMD Rasterizer in core options to test NEON/SSE2. Frameskip and Experimental 3D Frameskip are optional."
-rp_module_licence="GPL3 https://raw.githubusercontent.com/Renetrox/melonDS-ReARMed/test/simd-rasterizer/LICENSE"
-rp_module_repo="git https://github.com/Renetrox/melonDS-ReARMed.git test/simd-rasterizer"
+rp_module_desc="NDS emu - Experimental melonDS-ReARMed with independent 3D frameskip and NEON/SSE2 SIMD"
+rp_module_help="ROM Extensions: .nds .zip .7z\n\nCopy your Nintendo DS roms to $romdir/nds\n\nCopy firmware.bin, bios7.bin and bios9.bin to $biosdir\n\nExperimental software renderer build for 64-bit x86 and ARM. Enable Experimental SIMD Rasterizer in core options to test NEON/SSE2. General Frameskip and Independent 3D Frameskip (Experimental) are optional and disabled by default. Use the software renderer. No XINIT wrapper is required by the core."
+rp_module_licence="GPL3 https://raw.githubusercontent.com/Renetrox/melonDS-ReARMed/test/frameskip-3d-v2/LICENSE"
+rp_module_repo="git https://github.com/Renetrox/melonDS-ReARMed.git test/frameskip-3d-v2"
 rp_module_section="exp"
 rp_module_flags=""
 
@@ -58,10 +58,11 @@ function install_lr-melonds-rearmed() {
 
 function configure_lr-melonds-rearmed() {
     mkRomDir "nds"
-    ensureSystemretroconfig "nds"
+    defaultRAConfig "nds"
 
     # Register as an alternative, without replacing the stock melonDS core
     # or changing the user's default emulator or shared core options.
+    # Use the canonical libretro filename; addEmulator supplies the RetroArch command.
     addEmulator 0 "$md_id" "nds" "$md_inst/melonds_rearmed_libretro.so"
     addSystem "nds"
 
