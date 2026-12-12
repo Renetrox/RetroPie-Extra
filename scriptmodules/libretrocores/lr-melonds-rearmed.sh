@@ -5,10 +5,10 @@
 # See the LICENSE file distributed with this source.
 
 rp_module_id="lr-melonds-rearmed"
-rp_module_desc="NDS emu - Experimental melonDS-ReARMed with independent 3D frameskip, NEON/SSE2 SIMD and JIT stability test"
+rp_module_desc="NDS emu - Experimental melonDS-ReARMed with independent 3D frameskip, NEON/SSE2 SIMD and libretro compatibility fixes"
 rp_module_help="ROM Extensions: .nds .zip .7z\n\nCopy your Nintendo DS roms to $romdir/nds\n\nCopy firmware.bin, bios7.bin and bios9.bin to $biosdir\n\nExperimental software renderer build for 64-bit x86 and ARM. Enable Experimental SIMD Rasterizer in core options to test NEON/SSE2. General Frameskip and Independent 3D Frameskip (Experimental) are optional and disabled by default. Use the software renderer. No XINIT wrapper is required by the core."
-rp_module_licence="GPL3 https://raw.githubusercontent.com/Renetrox/melonDS-ReARMed/test/jit-memory-stability/LICENSE"
-rp_module_repo="git https://github.com/Renetrox/melonDS-ReARMed.git test/jit-memory-stability"
+rp_module_licence="GPL3 https://raw.githubusercontent.com/Renetrox/melonDS-ReARMed/test/libretro-compatibility/LICENSE"
+rp_module_repo="git https://github.com/Renetrox/melonDS-ReARMed.git test/libretro-compatibility"
 rp_module_section="exp"
 rp_module_flags=""
 
@@ -53,6 +53,8 @@ function install_lr-melonds-rearmed() {
         'melonds_rearmed_libretro.so'
         'LICENSE'
         'EXPERIMENTS.es.md'
+        'COMPATIBILITY.es.md'
+        'melonds_rearmed_libretro.info'
     )
 }
 
@@ -65,6 +67,15 @@ function configure_lr-melonds-rearmed() {
     # Use the canonical libretro filename; addEmulator supplies the RetroArch command.
     addEmulator 0 "$md_id" "nds" "$md_inst/melonds_rearmed_libretro.so"
     addSystem "nds"
+
+    # RetroArch looks up metadata by the core basename. Keep a copy in the
+    # module as well, since a RetroArch core-info update may clean local files.
+    local info="$configdir/all/retroarch/cores/melonds_rearmed_libretro.info"
+    if [[ "${md_mode:-}" == "remove" ]]; then
+        rm -f -- "$info"
+    else
+        install -D -m 0644 "$md_inst/melonds_rearmed_libretro.info" "$info" || return 1
+    fi
 
     # Remove only the superseded filename from this module after a successful
     # installation. Never modify the stock lr-melonds installation or saves.
