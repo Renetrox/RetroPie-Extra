@@ -5,10 +5,10 @@
 # See the LICENSE file distributed with this source.
 
 rp_module_id="lr-melonds-rearmed"
-rp_module_desc="NDS emu - Experimental melonDS-ReARMed with independent 3D frameskip, NEON/SSE2 SIMD and libretro compatibility fixes"
-rp_module_help="ROM Extensions: .nds .zip .7z\n\nCopy your Nintendo DS roms to $romdir/nds\n\nCopy firmware.bin, bios7.bin and bios9.bin to $biosdir\n\nExperimental software renderer build for 64-bit x86 and ARM. Enable Experimental SIMD Rasterizer in core options to test NEON/SSE2. General Frameskip and Independent 3D Frameskip (Experimental) are optional and disabled by default. Use the software renderer. No XINIT wrapper is required by the core. ARM64 JIT Fast Memory defaults to disabled; analog touch remains under investigation."
-rp_module_licence="GPL3 https://raw.githubusercontent.com/Renetrox/melonDS-ReARMed/master/LICENSE"
-rp_module_repo="git https://github.com/Renetrox/melonDS-ReARMed.git master"
+rp_module_desc="NDS emu - Experimental melonDS-ReARMed with integrated DraStic-inspired phase 2 and compatibility fixes"
+rp_module_help="ROM Extensions: .nds .zip .7z\n\nCopy your Nintendo DS roms to $romdir/nds\n\nCopy firmware.bin, bios7.bin and bios9.bin to $biosdir\n\nExperimental software renderer build for 64-bit x86 and ARM. Enable Experimental SIMD Rasterizer in core options to test NEON/SSE2. General Frameskip and Independent 3D Frameskip (Experimental) are optional and disabled by default. Use the software renderer. No XINIT wrapper is required by the core. ARM64 JIT Fast Memory defaults to disabled; analog touch is configurable. Integrated phase 2 is experimental; benchmark before merging."
+rp_module_licence="GPL3 https://raw.githubusercontent.com/Renetrox/melonDS-ReARMed/test/drastic-phase-2-integrated/LICENSE"
+rp_module_repo="git https://github.com/Renetrox/melonDS-ReARMed.git test/drastic-phase-2-integrated"
 rp_module_section="exp"
 rp_module_flags=""
 
@@ -54,6 +54,7 @@ function install_lr-melonds-rearmed() {
         'LICENSE'
         'EXPERIMENTS.es.md'
         'COMPATIBILITY.es.md'
+        'PHASE2-INTEGRATION.es.md'
         'melonds_rearmed_libretro.info'
     )
 }
