@@ -9,7 +9,9 @@ rp_module_help="ROM Extensions: .nds .zip\n\nCopy your Nintendo DS roms to $romd
 rp_module_licence="GPL3 https://raw.githubusercontent.com/thwonp/dsperate-lr/27b9d76fb4c900d29f9629806f316527b5da90c2/LICENSE"
 rp_module_repo="git https://github.com/thwonp/dsperate-lr.git main 27b9d76fb4c900d29f9629806f316527b5da90c2"
 rp_module_section="exp"
-rp_module_flags="!all aarch64"
+# RetroPie generic ARM boards may not expose the aarch64 platform flag.
+# Check the actual compiler target in build_lr-dsperate instead.
+rp_module_flags=""
 
 function depends_lr-dsperate() {
     getDepends build-essential git cmake ninja-build pkg-config
