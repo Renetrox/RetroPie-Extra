@@ -5,10 +5,10 @@
 # See the LICENSE file distributed with this source.
 
 rp_module_id="lr-melonds-rearmed"
-rp_module_desc="NDS emu - Experimental melonDS-ReARMed with DSperate-inspired decoded texture cache and phase 2 fixes"
-rp_module_help="ROM Extensions: .nds .zip .7z\n\nCopy your Nintendo DS roms to $romdir/nds\n\nCopy firmware.bin, bios7.bin and bios9.bin to $biosdir\n\nExperimental software renderer build for 64-bit x86 and ARM. Enable Experimental SIMD Rasterizer in core options to test NEON/SSE2. General Frameskip and Independent 3D Frameskip (Experimental) are optional and disabled by default. Use the software renderer. No XINIT wrapper is required by the core. ARM64 JIT Fast Memory defaults to disabled; analog touch is configurable. Enable Decoded Texture Cache (Experimental) for A/B tests. Benchmark before merging."
-rp_module_licence="GPL3 https://raw.githubusercontent.com/Renetrox/melonDS-ReARMed/test/dsperate-inspired-renderer/LICENSE"
-rp_module_repo="git https://github.com/Renetrox/melonDS-ReARMed.git test/dsperate-inspired-renderer"
+rp_module_desc="NDS emu - Experimental melonDS-ReARMed with integrated inline JIT lookup and decoded texture cache"
+rp_module_help="ROM Extensions: .nds .zip .7z\n\nCopy your Nintendo DS roms to $romdir/nds\n\nCopy firmware.bin, bios7.bin and bios9.bin to $biosdir\n\nExperimental software renderer build for 64-bit x86 and ARM. Enable Experimental SIMD Rasterizer in core options to test NEON/SSE2. General Frameskip and Independent 3D Frameskip (Experimental) are optional and disabled by default. Use the software renderer. No XINIT wrapper is required by the core. ARM64 JIT Fast Memory defaults to disabled; analog touch is configurable. Enable Decoded Texture Cache (Experimental) for A/B tests. Includes inline ARM9/ARM7 JIT lookup. Benchmark before merging."
+rp_module_licence="GPL3 https://raw.githubusercontent.com/Renetrox/melonDS-ReARMed/1e3316911fac40cb66b37daebcecb4557e2fb348/LICENSE"
+rp_module_repo="git https://github.com/Renetrox/melonDS-ReARMed.git experimental/jit-renderer 1e3316911fac40cb66b37daebcecb4557e2fb348"
 rp_module_section="exp"
 rp_module_flags=""
 
@@ -17,7 +17,11 @@ function depends_lr-melonds-rearmed() {
 }
 
 function sources_lr-melonds-rearmed() {
-    gitPullOrClone
+    gitPullOrClone || return 1
+    if [[ "$(git -C "$md_build" rev-parse HEAD)" != "1e3316911fac40cb66b37daebcecb4557e2fb348" ]]; then
+        md_ret_errors+=("Unexpected melonDS-ReARMed source revision; refusing to build")
+        return 1
+    fi
 }
 
 function build_lr-melonds-rearmed() {
