@@ -5,10 +5,10 @@
 # See the LICENSE file distributed with this source.
 
 rp_module_id="lr-melonds-rearmed"
-rp_module_desc="NDS emu - Experimental melonDS-ReARMed with integrated inline JIT lookup and decoded texture cache"
-rp_module_help="ROM Extensions: .nds .zip .7z\n\nCopy your Nintendo DS roms to $romdir/nds\n\nCopy firmware.bin, bios7.bin and bios9.bin to $biosdir\n\nExperimental software renderer build for 64-bit x86 and ARM. Enable Experimental SIMD Rasterizer in core options to test NEON/SSE2. General Frameskip and Independent 3D Frameskip (Experimental) are optional and disabled by default. Use the software renderer. No XINIT wrapper is required by the core. ARM64 JIT Fast Memory defaults to disabled; analog touch is configurable. Enable Decoded Texture Cache (Experimental) for A/B tests. Includes inline ARM9/ARM7 JIT lookup. Benchmark before merging."
-rp_module_licence="GPL3 https://raw.githubusercontent.com/Renetrox/melonDS-ReARMed/1e3316911fac40cb66b37daebcecb4557e2fb348/LICENSE"
-rp_module_repo="git https://github.com/Renetrox/melonDS-ReARMed.git experimental/jit-renderer 1e3316911fac40cb66b37daebcecb4557e2fb348"
+rp_module_desc="NDS emu - Experimental melonDS-ReARMed phase 8 and fixed frameskip cadence"
+rp_module_help="ROM Extensions: .nds .zip .7z\n\nCopy your Nintendo DS roms to $romdir/nds\n\nCopy firmware.bin, bios7.bin and bios9.bin to $biosdir\n\nExperimental software renderer build for 64-bit x86 and ARM. Enable Experimental SIMD Rasterizer in core options to test NEON/SSE2. General Frameskip and Independent 3D Frameskip (Experimental) are optional and disabled by default. Use the software renderer. No XINIT wrapper is required by the core. ARM64 JIT Fast Memory defaults to disabled; analog touch is configurable. Enable Decoded Texture Cache (Experimental) for A/B tests. Includes inline ARM9/ARM7 JIT lookup, phase 8 capture prediction, fixed frameskip cadence and 1/2/4 raster workers. Enable Threaded Software Renderer and Frameskip Diagnostics for tests. Experimental 3D Frameskip preserves required capture rendering. ARM64 hardware validation pending. Benchmark before merging."
+rp_module_licence="GPL3 https://raw.githubusercontent.com/Renetrox/melonDS-ReARMed/194b7c28e5e69c9be75673e7197025317b91d774/LICENSE"
+rp_module_repo="git https://github.com/Renetrox/melonDS-ReARMed.git experimental/jit-renderer 194b7c28e5e69c9be75673e7197025317b91d774"
 rp_module_section="exp"
 rp_module_flags=""
 
@@ -18,7 +18,7 @@ function depends_lr-melonds-rearmed() {
 
 function sources_lr-melonds-rearmed() {
     gitPullOrClone || return 1
-    if [[ "$(git -C "$md_build" rev-parse HEAD)" != "1e3316911fac40cb66b37daebcecb4557e2fb348" ]]; then
+    if [[ "$(git -C "$md_build" rev-parse HEAD)" != "194b7c28e5e69c9be75673e7197025317b91d774" ]]; then
         md_ret_errors+=("Unexpected melonDS-ReARMed source revision; refusing to build")
         return 1
     fi
@@ -60,6 +60,12 @@ function install_lr-melonds-rearmed() {
         'COMPATIBILITY.es.md'
         'PHASE2-INTEGRATION.es.md'
         'DSPERATE-PHASE3.es.md'
+        'PHASE4.es.md'
+        'PHASE5.es.md'
+        'AUDIO-PROFILE.es.md'
+        'PHASE6.es.md'
+        'PHASE7.es.md'
+        'PHASE8.es.md'
         'melonds_rearmed_libretro.info'
     )
 }
