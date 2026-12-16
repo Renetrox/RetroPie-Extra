@@ -5,10 +5,10 @@
 # See the LICENSE file distributed with this source.
 
 rp_module_id="lr-melonds-rearmed"
-rp_module_desc="NDS emu - Experimental melonDS-ReARMed phase 8 and fixed frameskip cadence"
-rp_module_help="ROM Extensions: .nds .zip .7z\n\nCopy your Nintendo DS roms to $romdir/nds\n\nCopy firmware.bin, bios7.bin and bios9.bin to $biosdir\n\nExperimental software renderer build for 64-bit x86 and ARM. Enable Experimental SIMD Rasterizer in core options to test NEON/SSE2. General Frameskip and Independent 3D Frameskip (Experimental) are optional and disabled by default. Use the software renderer. No XINIT wrapper is required by the core. ARM64 JIT Fast Memory defaults to disabled; analog touch is configurable. Enable Decoded Texture Cache (Experimental) for A/B tests. Includes inline ARM9/ARM7 JIT lookup, phase 8 capture prediction, fixed frameskip cadence and 1/2/4 raster workers. Enable Threaded Software Renderer and Frameskip Diagnostics for tests. Experimental 3D Frameskip preserves required capture rendering. ARM64 hardware validation pending. Benchmark before merging."
-rp_module_licence="GPL3 https://raw.githubusercontent.com/Renetrox/melonDS-ReARMed/194b7c28e5e69c9be75673e7197025317b91d774/LICENSE"
-rp_module_repo="git https://github.com/Renetrox/melonDS-ReARMed.git experimental/jit-renderer 194b7c28e5e69c9be75673e7197025317b91d774"
+rp_module_desc="NDS emu - Experimental melonDS-ReARMed - display phase frameskip test"
+rp_module_help="ROM Extensions: .nds .zip .7z\n\nCopy your Nintendo DS roms to $romdir/nds\n\nCopy firmware.bin, bios7.bin and bios9.bin to $biosdir\n\nExperimental software renderer build for 64-bit x86 and ARM. Enable Experimental SIMD Rasterizer in core options to test NEON/SSE2. General Frameskip and Independent 3D Frameskip (Experimental) are optional and disabled by default. Use the software renderer. No XINIT wrapper is required by the core. ARM64 JIT Fast Memory defaults to disabled; analog touch is configurable. Enable Decoded Texture Cache (Experimental) for A/B tests. Includes phase 8 capture prediction, 1/2/4 raster workers and automatic detection of alternating display phases. Fixed frameskip draws a whole display cycle before omitting cycles in alternating-screen games. Adaptive retains its frame limit. All core options remain available with clarified English help. Enable Frameskip Diagnostics and check display_period. Experimental 3D Frameskip preserves required capture rendering. Full-core compilation and ARM64 hardware validation pending. Test before merging."
+rp_module_licence="GPL3 https://raw.githubusercontent.com/Renetrox/melonDS-ReARMed/8ac25435dcc195d11f3e237735f1e684f6386a3f/LICENSE"
+rp_module_repo="git https://github.com/Renetrox/melonDS-ReARMed.git test/frameskip-display-phase 8ac25435dcc195d11f3e237735f1e684f6386a3f"
 rp_module_section="exp"
 rp_module_flags=""
 
@@ -17,8 +17,12 @@ function depends_lr-melonds-rearmed() {
 }
 
 function sources_lr-melonds-rearmed() {
+    # Existing installations may have cloned the earlier test branch.
+    if [[ -d "$md_build/.git" ]]; then
+        git -C "$md_build" fetch origin "+refs/heads/test/frameskip-display-phase:refs/remotes/origin/test/frameskip-display-phase" || return 1
+    fi
     gitPullOrClone || return 1
-    if [[ "$(git -C "$md_build" rev-parse HEAD)" != "194b7c28e5e69c9be75673e7197025317b91d774" ]]; then
+    if [[ "$(git -C "$md_build" rev-parse HEAD)" != "8ac25435dcc195d11f3e237735f1e684f6386a3f" ]]; then
         md_ret_errors+=("Unexpected melonDS-ReARMed source revision; refusing to build")
         return 1
     fi
@@ -66,6 +70,7 @@ function install_lr-melonds-rearmed() {
         'PHASE6.es.md'
         'PHASE7.es.md'
         'PHASE8.es.md'
+        'DISPLAY-PHASE-AUDIT.es.md'
         'melonds_rearmed_libretro.info'
     )
 }
